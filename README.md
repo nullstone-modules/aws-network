@@ -34,9 +34,10 @@ If you require this compliance, add a supplemental Nullstone block to enable VPC
 - `intra_subnets: list(string)`
   - Network ranges for intra subnets created in the VPC. Devices in intra subnets cannot access the internet directly.
   - Default: `[]`
-- `enable_s3express_endpoint: bool`
-  - Route S3 Express One Zone traffic through a free gateway VPC endpoint instead of the NAT Gateway.
-  - Default: `false`
+- `vpc_endpoints: object({ s3express: optional(bool, false) })`
+  - Which AWS services get their own VPC endpoint, so their traffic does not go through the NAT Gateway.
+  - `s3express`: S3 Express One Zone, through a free gateway endpoint.
+  - Default: `{ s3express: false }`
 
 ## Outputs
 

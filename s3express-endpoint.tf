@@ -2,7 +2,7 @@ data "aws_vpc_endpoint_service" "s3express" {
   service      = "s3express"
   service_type = "Gateway"
 
-  count = var.enable_s3express_endpoint ? 1 : 0
+  count = var.vpc_endpoints.s3express ? 1 : 0
 }
 
 // S3 Express does not use the standard S3 gateway endpoint.
@@ -18,5 +18,5 @@ resource "aws_vpc_endpoint" "s3express" {
     module.network.intra_route_table_ids,
   )
 
-  count = var.enable_s3express_endpoint ? 1 : 0
+  count = var.vpc_endpoints.s3express ? 1 : 0
 }

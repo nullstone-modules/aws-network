@@ -36,8 +36,8 @@ run "off_by_default" {
 
 run "enabled" {
   variables {
-    enable_s3express_endpoint = true
-    intra_subnets             = ["10.0.201.0/24"]
+    vpc_endpoints = { s3express = true }
+    intra_subnets = ["10.0.201.0/24"]
   }
 
   override_resource {
@@ -63,5 +63,18 @@ run "enabled" {
   assert {
     condition     = resource.aws_vpc_endpoint.s3express[0].route_table_ids == toset(["rtb-private", "rtb-public", "rtb-intra"])
     error_message = "private, public and intra route tables must all use the endpoint"
+  }
+}
+
+run "omitted_service_is_off" {
+  command = plan
+
+  variables {
+    vpc_endpoints = {}
+  }
+
+  assert {
+    condition     = length(resource.aws_vpc_endpoint.s3express) == 0
+    error_message = "a service left out of vpc_endpoints must stay off"
   }
 }

@@ -2,7 +2,7 @@
 
 * Upgraded `ns` provider to `0.13.1`.
 * Switched to `aws_tags` for proper resource attribution.
-* Added `enable_s3express_endpoint` to create an S3 Express gateway endpoint.
+* Added `vpc_endpoints` to choose VPC endpoints by service, starting with `s3express`.
 
 # 0.7.8 (May 17, 2024)
 
