@@ -48,3 +48,17 @@ Enable secure communication to encryption keys, secrets, and docker images.
 This adds ~$1/day for each private subnet, ~$90/month for 3 subnets.
 EOF
 }
+
+variable "vpc_endpoints" {
+  type = object({
+    s3express = optional(bool, false)
+  })
+  default = {
+    s3express = false
+  }
+  description = <<EOF
+Choose which AWS services get their own VPC endpoint, so their traffic does not go through the NAT Gateway.
+- s3express: S3 Express One Zone, through a gateway endpoint. There is no charge for this endpoint. (default: false)
+The endpoints created by enable_vpc_endpoints are not affected by this setting.
+EOF
+}
