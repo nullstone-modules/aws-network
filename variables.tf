@@ -48,3 +48,12 @@ Enable secure communication to encryption keys, secrets, and docker images.
 This adds ~$1/day for each private subnet, ~$90/month for 3 subnets.
 EOF
 }
+
+variable "enable_s3express_endpoint" {
+  type        = bool
+  default     = false
+  description = <<EOF
+Route S3 Express One Zone traffic through a gateway VPC endpoint instead of the NAT Gateway.
+There is no charge for this endpoint.
+EOF
+}

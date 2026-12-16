@@ -34,6 +34,9 @@ If you require this compliance, add a supplemental Nullstone block to enable VPC
 - `intra_subnets: list(string)`
   - Network ranges for intra subnets created in the VPC. Devices in intra subnets cannot access the internet directly.
   - Default: `[]`
+- `enable_s3express_endpoint: bool`
+  - Route S3 Express One Zone traffic through a free gateway VPC endpoint instead of the NAT Gateway.
+  - Default: `false`
 
 ## Outputs
 

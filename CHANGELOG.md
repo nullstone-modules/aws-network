@@ -2,6 +2,7 @@
 
 * Upgraded `ns` provider to `0.13.1`.
 * Switched to `aws_tags` for proper resource attribution.
+* Added `enable_s3express_endpoint` to create an S3 Express gateway endpoint.
 
 # 0.7.8 (May 17, 2024)
 
