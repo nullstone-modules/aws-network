@@ -1,3 +1,8 @@
+# 0.8.0 (Dec 16, 2026)
+
+* Upgraded `ns` provider to `0.13.1`.
+* Switched to `aws_tags` for proper resource attribution.
+
 # 0.7.8 (May 17, 2024)
 
 * Fixed configuration of private_ipv6_egress routes
