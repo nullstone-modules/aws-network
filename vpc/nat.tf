@@ -19,6 +19,23 @@ resource "aws_nat_gateway" "this" {
   depends_on    = [aws_internet_gateway.this]
 }
 
+locals {
+  // AWS bills the public IPv4 address of a NAT gateway to its network interface.
+  // AWS creates that interface, so provider default tags never reach it; tag it explicitly.
+  nat_network_interface_tags = {
+    for pair in setproduct(range(var.enable_nat_gateway ? local.nat_gateway_count : 0), keys(var.tags)) :
+    "${pair[0]}/${pair[1]}" => { index = pair[0], key = pair[1] }
+  }
+}
+
+resource "aws_ec2_tag" "nat_network_interface" {
+  for_each = local.nat_network_interface_tags
+
+  resource_id = aws_nat_gateway.this[each.value.index].network_interface_id
+  key         = each.value.key
+  value       = var.tags[each.value.key]
+}
+
 resource "aws_route" "private_nat_gateway" {
   count = var.enable_nat_gateway ? local.nat_gateway_count : 0
 
